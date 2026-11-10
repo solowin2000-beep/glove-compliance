@@ -24,10 +24,14 @@ const AI_CRAWLERS = [
 ];
 
 export const GET = () => {
-  const lines = ['User-agent: *', 'Allow: /', ''];
+  // Cloudflare rewrites every visible e-mail into /cdn-cgi/l/email-protection#... links.
+  // Crawlers follow them, get a 404, and report it in Search Console — so keep them out.
+  const DISALLOW = ['/cdn-cgi/'];
+  const lines = ['User-agent: *', 'Allow: /', ...DISALLOW.map((d) => 'Disallow: ' + d), ''];
   for (const bot of AI_CRAWLERS) {
     lines.push('User-agent: ' + bot);
     lines.push('Allow: /');
+    for (const d of DISALLOW) lines.push('Disallow: ' + d);
     lines.push('');
   }
   lines.push('Sitemap: ' + new URL('/sitemap.xml', SITE.url).href);
