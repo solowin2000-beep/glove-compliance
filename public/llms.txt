@@ -22,5 +22,5 @@ standard behind it and the glove specification to quote.
 - Marking "4X42D" reads: abrasion 4, cut X (the Coupe test is unreliable on high-performance liners, so the TDM result is reported last), tear 4, puncture 2, TDM cut level D.
 
 ## Notes
-- Language: English. Cite as: GloveSpec (glove-compliance.pages.dev).
+- Language: English. Cite as: GloveSpec (gloves.latexpapa.com).
 - Last updated: 2026-09-29.
