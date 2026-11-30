@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, PAGES } from '../site.config.mjs';
+
+const meta = PAGES.find((p) => p.path === '/gloves-for-glass-handling/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: meta.title,
+    description: meta.description,
+    inLanguage: 'en',
+    mainEntityOfPage: new URL(meta.path, SITE.url).href,
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+];
+
+const TASKS = [
+  { task: 'Flat glass cutting and breaking', en: 'D–E', ansi: 'A4–A5', note: 'Cut and puncture both matter; slivers are the real risk.' },
+  { task: 'Glazing and window assembly', en: 'D', ansi: 'A4', note: 'Repetitive handling of large panes; wrist support helps.' },
+  { task: 'Bottle and container handling', en: 'C–D', ansi: 'A3–A4', note: 'Wet glass: grip is the limiting factor, not the cut letter.' },
+  { task: 'Mirror and thin glass', en: 'C–D', ansi: 'A3–A4', note: 'Thin edges are sharper than they look.' },
+  { task: 'Removal, demolition and site work', en: 'E', ansi: 'A5–A6', note: 'Unknown edges; assume the worst and add sleeves.' },
+];
+
+const faq = [
+  {
+    q: 'What cut level is needed for glass handling?',
+    a: 'Usually EN 388 D–E or ANSI/ISEA 105 A4–A6. Flat glass cutting, breaking and removal work sit at the top of that range; glazing and factory handling of finished units usually sit at D / A4.',
+  },
+  {
+    q: 'Why is the puncture rating so important for glass?',
+    a: 'Because glass does not only cut — it punctures. A sliver can pass through a palm that has a high cut letter but a weak puncture result. Read the fourth digit of the EN 388 marking (the T code, 1–4) as well as the cut letter.',
+  },
+  {
+    q: 'Do I need cut-resistant sleeves as well as gloves?',
+    a: 'For large panes and removal work, usually yes. Forearms take the edge when a sheet is carried against the body, and a glove does not cover that area. Sleeves are specified to the same cut level as the glove.',
+  },
+  {
+    q: 'Is a thicker glove safer for glass?',
+    a: 'Only up to a point. Thickness adds some padding but the protection comes from the liner and the puncture resistance. A thick glove that reduces grip increases the chance of dropping the pane, which is the more serious accident.',
+  },
+  {
+    q: 'What about wet glass?',
+    a: 'Wet glass is the normal condition in bottle plants and wash lines. A sandy nitrile palm holds a wet surface far better than a plain dip. Specify the condition rather than the coating name and let the supplier match it.',
+  },
+  {
+    q: 'Can gloves be recycled or washed after glass work?',
+    a: 'Coated knitted gloves can usually be washed a limited number of times without losing much performance, but glass dust embeds in the liner. Ask the supplier for a washing recommendation, and replace rather than wash when the palm feels gritty.',
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ name: 'Gloves by industry', path: '/gloves-by-industry/' }, { name: 'Glass handling', path: meta.path }]} />
+
+  <h1>Cut-resistant gloves for glass handling</h1>
+  <p class="lede">
+    Glass is the application where the cut letter alone is not enough. Edges cut, slivers puncture, and
+    a dropped pane injures feet as well as hands.
+  </p>
+
+  <QuickAnswer
+    updated="2026-11-30"
+    points={[
+      'Glass handling usually specifies <b>EN 388 D–E / ANSI A4–A6</b>, with removal and demolition work at the top of the range.',
+      'Read the <b>puncture code (T, 1–4)</b> as well as the cut letter — glass slivers pass through a glove with a weak palm.',
+      'Large panes also need <b>cut-resistant sleeves</b> and a long cuff; a glove alone leaves the forearm exposed.',
+    ]}
+  />
+
+  <h2>Cut, puncture and drop are three different accidents</h2>
+  <p>
+    A glass glove is often bought on one number and fails on another. Cutting happens at the edge of a
+    sheet. Puncture happens when a sliver or a broken corner meets the palm. Dropping happens when the
+    glove is too slick or too stiff to hold a large pane safely — and a dropped pane is the injury that
+    ends up in the accident book.
+  </p>
+  <p>
+    That is why the specification has to name the task, the size of the glass, whether it is wet, and
+    whether the pane is carried by hand or with cups and frames.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Task</th><th>EN 388 cut</th><th>ANSI/ISEA 105</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+      {TASKS.map((t) => (
+        <tr>
+          <td>{t.task}</td>
+          <td class="num">{t.en}</td>
+          <td class="num">{t.ansi}</td>
+          <td class="small">{t.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small">
+    Common practice for the sector, not a legal minimum. Your risk assessment and customer contract set
+    the level you must buy.
+  </p>
+
+  <h2>Reading the marking</h2>
+  <p>
+    An EN 388 marking such as <strong>4X42D</strong> is four performance digits followed by the cut
+    letter: abrasion 4, cut (coupe test) X, tear 4, puncture 2, and TDM cut level D. For glass, the
+    fourth digit and the letter carry the weight. A glove can be level E on cut and still be a poor
+    choice if the puncture digit is low and the palm is thin.
+  </p>
+  <p class="small">
+    The <a href="/cut-level-chart/">EN 388 to ANSI chart</a> explains the full marking and converts the
+    cut letter to the US A-scale.
+  </p>
+
+  <h2>Liner, coating and cuff</h2>
+  <p>
+    The liner does the protecting: HPPE or glass-fibre blends, sometimes with steel or basalt wire, at
+    13 gauge. Wire adds cut and puncture resistance at the cost of comfort and detectability — in food
+    plants wire liners are usually banned, but in glass plants they are common.
+  </p>
+  <p>
+    The coating is about grip on a smooth, often wet surface. Sandy nitrile is the usual answer. Plain
+    nitrile is slicker on wet glass; polyurethane is fine for dry factory handling of finished units but
+    not for wash lines. Cuffs should be at least 100&nbsp;mm so glass dust and water do not run inside.
+  </p>
+
+  <h2>When the pane is large</h2>
+  <ul class="notes">
+    <li><strong>Reinforced thumb crotch</strong> — the first place a carried pane wears through.</li>
+    <li><strong>Impact back</strong> — for panes handled against frames and racks.</li>
+    <li><strong>Sleeves at the same cut level</strong> — forearms take the edge when a sheet is carried against the body.</li>
+    <li><strong>Grip, not just cut</strong> — a stiff glove that cannot close around the edge is a drop risk.</li>
+  </ul>
+
+  <h2>What to put in the specification</h2>
+  <ol>
+    <li>What kind of glass: flat, coated, laminated, bottle, mirror, unknown demolition glass.</li>
+    <li>Dry or wet, and whether the surface is dusty.</li>
+    <li>How the pane is handled: by hand, with cups, on a frame, against the body.</li>
+    <li>The cut level in the scale your customer uses, plus the puncture expectation.</li>
+    <li>Whether wire in the liner is acceptable.</li>
+  </ol>
+
+  <h2>Where this goes wrong</h2>
+  <ul class="notes">
+    <li class="warn"><strong>Buying on the cut letter alone.</strong> Check the puncture digit for anything that handles broken glass.</li>
+    <li class="warn"><strong>Ignoring the wet condition.</strong> A dry-grip coating on a wash line is a dropped pane waiting to happen.</li>
+    <li class="warn"><strong>No sleeves.</strong> The forearm is exposed exactly where a carried sheet rests.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Specifying gloves for a glass line?</h2>
+    <p>
+      Send the glass type, the handling method and the volume, and you get matching liners with the
+      puncture and cut test results attached. <a class="btn-link" href="/request-quote/">Request a quote</a>
+    </p>
+  </div>
+
+  <Faq items={faq} />
+</Base>

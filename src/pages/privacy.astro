@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, PAGES } from '../site.config.mjs';
+
+const meta = PAGES.find((p) => p.path === '/privacy/');
+const UPDATED = '30 November 2026';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Privacy Policy',
+    url: new URL(meta.path, SITE.url).href,
+    description: meta.description,
+    dateModified: '2026-11-30',
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd} noindex={false}>
+  <Breadcrumbs items={[{ name: 'Privacy', path: meta.path }]} />
+
+  <h1>Privacy policy</h1>
+  <p class="lede">
+    This site has no account, no cart and no payment page. The only personal data involved is what you
+    choose to put in an email or a quote request. This page explains exactly what happens to it.
+  </p>
+  <p class="small">Last updated: {UPDATED}</p>
+
+  <h2>Who is responsible</h2>
+  <p>
+    GloveSpec is operated from Hong Kong SAR. For anything on this page — a copy of your data, a
+    correction or a deletion — write to <a href={'mailto:' + SITE.email}>{SITE.email}</a> and say what
+    you want done.
+  </p>
+
+  <h2>What we collect</h2>
+  <table>
+    <thead>
+      <tr><th>What</th><th>When</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Name, company, country, email address</td>
+        <td class="small">When you send an enquiry</td>
+        <td class="small">To reply to you and to prepare a quotation</td>
+      </tr>
+      <tr>
+        <td>Application details — the task, the product handled, target cut level, quantity</td>
+        <td class="small">When you send an enquiry</td>
+        <td class="small">To choose a glove construction and price it</td>
+      </tr>
+      <tr>
+        <td>Delivery port and commercial terms</td>
+        <td class="small">If you ask for a quotation</td>
+        <td class="small">To quote freight and terms in the same currency as the goods</td>
+      </tr>
+      <tr>
+        <td>Aggregate page statistics</td>
+        <td class="small">Whenever a page loads</td>
+        <td class="small">To see which guides are useful — see Cookies below</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    We do not ask for, and do not want, payment card details, identity documents, health information or
+    any other sensitive personal data. Please do not send them.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    Enquiry records are kept while the quotation or order is live, and afterwards for as long as needed to
+    service repeat orders and to meet accounting obligations. If you ask us to delete an enquiry, we will
+    delete it unless we are required to keep a record of a completed transaction.
+  </p>
+
+  <h2>Who sees it</h2>
+  <ul class="notes">
+    <li><strong>The partner factory</strong> — only the details needed to quote or produce your order, and only after you have asked for a quotation.</li>
+    <li><strong>Email and hosting providers</strong> — the enquiry arrives by email and the site is served by a hosting provider; both process data on our behalf.</li>
+    <li><strong>Nobody else.</strong> We do not sell, rent or trade contact details, and we do not add you to a marketing list because you asked for a quote.</li>
+  </ul>
+
+  <h2>Cookies and analytics</h2>
+  <p>
+    This site sets no advertising or tracking cookies and has no login. Page statistics are collected by
+    Cloudflare Web Analytics, which is cookieless: it reports aggregate page views and referrers, and does
+    not build a profile of you or follow you to other sites. Because no cookie is stored, there is no
+    cookie banner to dismiss.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask us for a copy of what we hold about you, ask us to correct it, or ask us to delete it.
+    Write to <a href={'mailto:' + SITE.email}>{SITE.email}</a> from the address you used originally, and
+    we will respond within a reasonable period. If you are in the EU or UK, you also have the right to
+    object to processing and to complain to your local data protection authority.
+  </p>
+
+  <h2>Changes to this page</h2>
+  <p>
+    If the way we handle enquiries changes, this page changes with it. The date at the top is the date of
+    the last change, and there is no separate version history to dig through.
+  </p>
+</Base>

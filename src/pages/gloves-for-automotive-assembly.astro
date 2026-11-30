@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, PAGES } from '../site.config.mjs';
+
+const meta = PAGES.find((p) => p.path === '/gloves-for-automotive-assembly/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: meta.title,
+    description: meta.description,
+    inLanguage: 'en',
+    mainEntityOfPage: new URL(meta.path, SITE.url).href,
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+];
+
+const TASKS = [
+  { task: 'Harness, trim and clip fitting', en: 'C', ansi: 'A3', note: 'Thin gauge matters more than cut level here.' },
+  { task: 'General assembly, small fasteners', en: 'C', ansi: 'A3', note: 'Dexterity-limited; A4 costs time on every fix.' },
+  { task: 'Stamped panels, burrs and edges', en: 'D', ansi: 'A4', note: 'The most common automotive specification.' },
+  { task: 'Engine, transmission, machined parts', en: 'D', ansi: 'A4', note: 'Oil and coolant on the hands most of the shift.' },
+  { task: 'Press shop, sharp blanks', en: 'D', ansi: 'A5', note: 'Add impact protection on the back of the hand.' },
+];
+
+const faq = [
+  {
+    q: 'What cut level do automotive assembly workers need?',
+    a: 'Most assembly work sits at EN 388 level C or ANSI/ISEA 105 A3. Stamped panels, burrs and machined parts usually move to level D / A4, and press shop or sharp blank handling to A5. The range for the sector as a whole is C–D, A3–A5.',
+  },
+  {
+    q: 'Is a higher cut level always better?',
+    a: 'No, and in assembly it can be worse. Higher cut levels generally mean thicker liners, which cost dexterity and heat comfort. Operators then take the gloves off for a fiddly task, and a glove that is not worn gives no protection at all. Specify the lowest level that covers the hazard.',
+  },
+  {
+    q: 'Do we need antistatic gloves for EV battery work?',
+    a: 'Where there is a static-sensitive area or an explosive atmosphere, yes. EN 16350 is the standard for protective gloves with electrostatic properties. Say so in the enquiry — it is a separate test, not something a cut-level glove has by default.',
+  },
+  {
+    q: 'Can operators use touchscreens with cut-resistant gloves?',
+    a: 'Only with conductive fingertips. Standard HPPE liners with a nitrile dip will not register on a tablet or a torque controller. If your line uses handheld terminals, specify conductive fingertips explicitly; it is a construction choice, not an add-on.',
+  },
+  {
+    q: 'Does the coating protect against oils and coolants?',
+    a: 'A nitrile coating resists oil and gives grip on oily parts, but grip is not chemical protection. If the task involves prolonged contact with a specific coolant or solvent, that is an EN 374 question and needs the chemical named in the specification.',
+  },
+  {
+    q: 'How long should a pair last on an assembly line?',
+    a: 'Ask the supplier for a wear trial rather than a number. Life depends on the part, the coating and how the glove is washed. A two-week trial on one station tells you more than any datasheet, and most factories will supply samples for it.',
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ name: 'Gloves by industry', path: '/gloves-by-industry/' }, { name: 'Automotive assembly', path: meta.path }]} />
+
+  <h1>Cut-resistant gloves for automotive assembly</h1>
+  <p class="lede">
+    Automotive is the sector where choosing the highest cut level does the most damage. The work is
+    repetitive, the fasteners are small, and a glove that is too stiff simply comes off.
+  </p>
+
+  <QuickAnswer
+    updated="2026-11-30"
+    points={[
+      'Automotive assembly usually specifies <b>EN 388 C–D / ANSI A3–A5</b>, with A3–A4 covering most stations.',
+      'The liner sets the cut level; the coating sets the grip. Oil and coolant on the hands is a <b>coating</b> problem, not a cut-level problem.',
+      'Overspecifying costs dexterity, operators remove the gloves, and real-world protection drops — specify the lowest level that covers the hazard.',
+    ]}
+  />
+
+  <h2>The hazard, station by station</h2>
+  <p>
+    A car plant is not one risk. Trim and harness work is mostly a pinch-and-clip task with occasional
+    sharp edges; stamping and press work is genuinely dangerous; engine and transmission work adds oil,
+    coolant and hot surfaces. A single glove standard across all of them is either over-specified at one
+    end or under-specified at the other.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Station</th><th>EN 388 cut</th><th>ANSI/ISEA 105</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+      {TASKS.map((t) => (
+        <tr>
+          <td>{t.task}</td>
+          <td class="num">{t.en}</td>
+          <td class="num">{t.ansi}</td>
+          <td class="small">{t.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small">
+    Common practice for the sector, not a legal minimum. The level you must buy is set by your risk
+    assessment, customer contract and insurer.
+  </p>
+
+  <h2>Liner, gauge and coating</h2>
+  <p>
+    The liner is what resists the blade: HPPE blends dominate automotive because they deliver A3–A4 at a
+    weight an operator will keep on. Gauge is the second decision — 18 gauge is thin and flexible enough
+    for harness clips, 15 gauge is the usual compromise for general assembly, and 13 gauge is for
+    heavier panel work where feel matters less.
+  </p>
+  <p>
+    The coating is chosen for the surface, not the blade. Nitrile foam gives grip on oily metal without
+    the slickness of a plain nitrile dip; polyurethane is thinner and better on dry, clean parts but
+    degrades faster in oil. Sandy nitrile sits between the two and is the usual choice where parts are
+    both oily and wet.
+  </p>
+
+  <h2>The standards that sit next to cut resistance</h2>
+  <ul class="notes">
+    <li><strong>EN 388 impact (P code)</strong> — worth specifying for press shop and any task where the back of the hand can be struck.</li>
+    <li><strong>EN 16350</strong> — electrostatic properties, for paint shops, fuel systems and EV battery areas.</li>
+    <li><strong>EN 374 / EN ISO 374-1</strong> — chemical protection, only if a named chemical is handled for a sustained period.</li>
+    <li><strong>EN 407</strong> — heat, for tasks near exhausts, castings or curing ovens.</li>
+  </ul>
+
+  <h2>Sizing and fit</h2>
+  <p>
+    A cut-resistant glove that is too large is a snag hazard and a dexterity problem at the same time.
+    Measure the dominant hand around the palm, below the knuckles, and use the supplier’s own size chart
+    rather than assuming a letter. Ask for two sizes in the trial: operators frequently sit between them,
+    and the smaller size is usually the right one for assembly work.
+  </p>
+
+  <h2>What to put in the specification</h2>
+  <ol>
+    <li>The station and the part — what is handled, and how sharp the edge actually is.</li>
+    <li>The cut level in the scale your customer uses, EN or ANSI, not both guessed.</li>
+    <li>Gauge and coating preference, or the surface condition (dry, oily, wet) if you have no preference.</li>
+    <li>Any other hazard: impact, static, heat, a named chemical.</li>
+    <li>Quantity per station per month, so the quote reflects real consumption rather than a trial order.</li>
+  </ol>
+  <p class="small">
+    The <a href="/cut-level-checker/">cut level checker</a> turns the station and the country into this
+    specification, and the <a href="/cut-level-chart/">EN 388 to ANSI chart</a> converts a level you have
+    been given into the other scale.
+  </p>
+
+  <h2>Where this goes wrong</h2>
+  <ul class="notes">
+    <li class="warn"><strong>Buying one glove for the whole plant.</strong> It will be too stiff for trim and too thin for press work.</li>
+    <li class="warn"><strong>Reading the cut letter and ignoring the coating.</strong> A glove that slips on an oily panel is dropped, and a dropped panel is an injury.</li>
+    <li class="warn"><strong>Forgetting the cuff.</strong> A short cuff lets swarf and coolant run into the glove; 100&nbsp;mm is the usual minimum for wet stations.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Quoting an automotive glove programme?</h2>
+    <p>
+      Send the stations, the levels and the monthly volume, and you get matching constructions with the
+      test reports attached. <a class="btn-link" href="/request-quote/">Request a quote</a>
+    </p>
+  </div>
+
+  <Faq items={faq} />
+</Base>

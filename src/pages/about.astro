@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import { SITE, PAGES } from '../site.config.mjs';
+
+const meta = PAGES.find((p) => p.path === '/about/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About GloveSpec',
+    url: new URL(meta.path, SITE.url).href,
+    description: meta.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.email,
+    description:
+      'Specification and sourcing service for cut-resistant industrial gloves, operated from Hong Kong SAR.',
+    parentOrganization: { '@type': 'Organization', name: 'LATEXPAPA', address: { '@type': 'PostalAddress', addressCountry: 'HK' } },
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ name: 'About', path: meta.path }]} />
+
+  <h1>About GloveSpec</h1>
+  <p class="lede">
+    GloveSpec is a specification and sourcing service for cut-resistant industrial gloves. We are a
+    trading business, not a knitting mill — and we say so because it changes what you should ask us for.
+  </p>
+
+  <QuickAnswer
+    updated="2026-11-30"
+    points={[
+      'GloveSpec is a <b>trading and specification business</b> operated from Hong Kong SAR, working with partner glove manufacturers.',
+      'We do not run our own knitting lines. The factory behind a given order is named on its test report and certificate.',
+      'We are not a test laboratory or a certification body: every level we quote is backed by the factory test report, which you should always ask to see.',
+    ]}
+  />
+
+  <h2>What we do</h2>
+  <p>
+    Buyers usually arrive with a task and a number they have to meet — a line that handles sharp sheet
+    metal, a bottling plant, a cold store, a tender that specifies ANSI A4. Our job is to turn that into
+    a glove specification: liner, gauge, coating, cut level, and the standard the claim is made against.
+  </p>
+  <ol>
+    <li><strong>Read the application.</strong> What is handled, how sharp, wet or oily, hot or cold, and for how long per shift.</li>
+    <li><strong>Fix the target level.</strong> EN 388 cut letter or ANSI/ISEA 105 A-level, in the scale your customer or tender uses.</li>
+    <li><strong>Match a construction.</strong> HPPE, glass-fibre or steel-blend liner; nitrile, PU or latex coating; gauge and cuff length.</li>
+    <li><strong>Send samples and the paperwork.</strong> Test report, EU type-examination certificate where relevant, and price tiers by quantity.</li>
+  </ol>
+
+  <h2>What we are not</h2>
+  <ul class="notes">
+    <li class="warn"><strong>Not a factory.</strong> We do not own the knitting lines. Production runs at partner plants, and the factory is identified on the paperwork for every order.</li>
+    <li class="warn"><strong>Not a test laboratory.</strong> We do not generate cut-level data. The numbers come from the factory’s test report to EN 388 or ASTM F2992.</li>
+    <li class="warn"><strong>Not a certification body.</strong> EU type-examination is issued by a notified body, not by us or by the factory.</li>
+    <li class="warn"><strong>Not a legal authority.</strong> No regulation prescribes a numeric cut level for a task — your risk assessment, contract and insurer do. The guides on this site are buying guidance, not compliance advice.</li>
+  </ul>
+
+  <h2>Why the tools on this site are free</h2>
+  <p>
+    The <a href="/cut-level-checker/">cut level checker</a> and the
+    <a href="/cut-level-chart/">EN 388 to ANSI conversion table</a> exist because most enquiries arrive
+    with the wrong number, or with a number in the wrong scale. Fixing that before the first email saves
+    everybody a week. If you then want a quote, we are here; if you only needed the chart, that is fine
+    too.
+  </p>
+
+  <h2>Where we are</h2>
+  <p>
+    GloveSpec is operated from Hong Kong SAR by the team behind LATEXPAPA. Enquiries are handled by
+    email, and quotations are issued in USD unless you ask for another currency.
+  </p>
+
+  <div class="cta">
+    <h2>Contact</h2>
+    <p>
+      Enquiries: <a href={'mailto:' + SITE.email}>{SITE.email}</a><br />
+      Or send a specification through the <a href="/request-quote/">quote form</a>.
+    </p>
+  </div>
+</Base>

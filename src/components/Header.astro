@@ -1,7 +1,9 @@
 ---
 import { SITE, PAGES } from '../site.config.mjs';
 const current = Astro.url.pathname;
-const nav = PAGES.filter((p) => p.path !== '/');
+// noNav：关于/隐私/行业深页不进顶部导航（行业页从 /gloves-by-industry/ 这个枢纽页进），
+// 但仍然保留在页脚和 sitemap 里。
+const nav = PAGES.filter((p) => p.path !== '/' && !p.noNav);
 ---
 <header class="site-header">
   <div class="wrap">

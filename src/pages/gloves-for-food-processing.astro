@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, PAGES } from '../site.config.mjs';
+
+const meta = PAGES.find((p) => p.path === '/gloves-for-food-processing/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: meta.title,
+    description: meta.description,
+    inLanguage: 'en',
+    mainEntityOfPage: new URL(meta.path, SITE.url).href,
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+];
+
+const TASKS = [
+  { task: 'Butchery, boning and trimming', en: 'D', ansi: 'A4–A5', note: 'The classic knife line; dexterity and grip decide the spec.' },
+  { task: 'Fish filleting', en: 'C–D', ansi: 'A3–A4', note: 'Wet and slippery throughout the shift.' },
+  { task: 'Bandsaw, carcass and heavy cutting', en: 'E', ansi: 'A5–A6', note: 'Highest risk on the site; add a chain-mail style apron where required.' },
+  { task: 'Vegetable and ready-meal prep', en: 'C', ansi: 'A3', note: 'Lower cut risk, high hygiene requirement.' },
+  { task: 'Cold store and freezer work', en: 'C', ansi: 'A3', note: 'Cold is the limiting hazard — see EN 511 below.' },
+  { task: 'Bakery, ovens and fryers', en: 'C', ansi: 'A3', note: 'Heat protection is a separate standard, EN 407.' },
+];
+
+const faq = [
+  {
+    q: 'What cut level is used in food processing?',
+    a: 'Most food plants specify EN 388 C–E, which is ANSI/ISEA 105 A3–A6. Vegetable prep and cold stores sit at the bottom of that range, boning and filleting in the middle, and bandsaw or heavy carcass work at the top.',
+  },
+  {
+    q: 'Does a cut-resistant glove have to be food-contact approved?',
+    a: 'Yes, if it touches the food. In the EU that means the materials must comply with the food-contact framework (Regulation 1935/2004) and, for plastics, Regulation 10/2011; in the US, FDA 21 CFR 177. Ask for the declaration of compliance — a cut level certificate does not cover food contact.',
+  },
+  {
+    q: 'Why do food plants use blue or metal-detectable gloves?',
+    a: 'Because a fragment of glove in a product is a recall. Blue is visually detectable against most food; metal-detectable versions include a detectable strip so the glove is caught by the line detector. This is a HACCP decision, not a comfort feature.',
+  },
+  {
+    q: 'Are cut-resistant gloves enough in a cold store?',
+    a: 'No. Cold is a separate hazard covered by EN 511, and a liner chosen for cut resistance is not necessarily warm. Cold-store gloves are usually a cut-resistant liner inside an insulated shell, or a glove tested to both standards.',
+  },
+  {
+    q: 'Can gloves be worn over chain-mail or under it?',
+    a: 'It depends on the plant. Where chain-mail aprons or gloves are used for boning, the cut-resistant glove is usually worn underneath as a liner. Check with your EHS team, because layering changes fit and dexterity.',
+  },
+  {
+    q: 'How often should food gloves be replaced?',
+    a: 'When the coating is cut through, when the liner feels gritty, or at the interval your HACCP plan sets. Food gloves are also a hygiene item, so the replacement rule is usually written into the plant’s procedure rather than left to the operator.',
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ name: 'Gloves by industry', path: '/gloves-by-industry/' }, { name: 'Food processing', path: meta.path }]} />
+
+  <h1>Cut-resistant gloves for food processing and cold stores</h1>
+  <p class="lede">
+    In food plants the glove is both PPE and a food-contact material. That makes the specification wider
+    than the cut level: hygiene, detectability and temperature all sit alongside it.
+  </p>
+
+  <QuickAnswer
+    updated="2026-11-30"
+    points={[
+      'Food processing usually specifies <b>EN 388 C–E / ANSI A3–A6</b>, from vegetable prep at the bottom to bandsaw work at the top.',
+      'If the glove touches food it must be <b>food-contact compliant</b> (EU 1935/2004 and 10/2011, or FDA 21 CFR 177) — a cut certificate does not cover this.',
+      'Cold stores need <b>EN 511</b> as well; heat near ovens and fryers needs <b>EN 407</b>.',
+    ]}
+  />
+
+  <h2>Four hazards, not one</h2>
+  <p>
+    A boning line has a knife hazard, a hygiene requirement, a wet-grip problem and often a cold
+    environment. Each is a different standard, and a glove that solves one can fail another. The
+    specification has to say which of them apply before a construction is chosen.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Task</th><th>EN 388 cut</th><th>ANSI/ISEA 105</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+      {TASKS.map((t) => (
+        <tr>
+          <td>{t.task}</td>
+          <td class="num">{t.en}</td>
+          <td class="num">{t.ansi}</td>
+          <td class="small">{t.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small">
+    Common practice for the sector, not a legal minimum. Your HACCP plan, risk assessment and customer
+    contract set what you must buy.
+  </p>
+
+  <h2>Food contact is a separate approval</h2>
+  <p>
+    A glove can be EN 388 level E and still be unsuitable for handling food, because cut performance says
+    nothing about what the material releases when it touches an edible product. In the EU the framework
+    is Regulation (EC) 1935/2004, with Regulation (EU) 10/2011 for plastic materials; in the US it is
+    FDA 21 CFR 177. Ask the supplier for a <strong>declaration of compliance</strong> naming the gloves,
+    and keep it with the specification.
+  </p>
+  <p>
+    Where micro-organisms are a risk, EN ISO 374-5 is the glove standard that covers protection against
+    bacteria and fungi, with a virus pictogram where the claim is made.
+  </p>
+
+  <h2>Detectability: blue and metal-detectable</h2>
+  <p>
+    A fragment of glove in a product is a recall, so most plants specify a colour that stands out against
+    the food — usually blue — and, on lines with metal detection, a glove with a detectable strip. This is
+    a HACCP control, not a comfort feature, and it belongs in the specification from the start: adding a
+    detectable strip later changes the construction and the price.
+  </p>
+
+  <h2>Cold stores and freezers</h2>
+  <p>
+    Cold is covered by EN 511 (cold protection), not by the cut standard. A cut-resistant liner alone is
+    not warm, and an insulated glove alone is often not cut-resistant enough. The usual answer is a
+    cut-resistant liner worn inside an insulated shell, or a glove tested to both standards. If operators
+    move between the freezer and a warm packing hall, ask for a glove that handles both rather than two
+    pairs that get left on the wrong side of the door.
+  </p>
+
+  <h2>Heat, ovens and fryers</h2>
+  <p>
+    EN 407 covers thermal risks — flammability, contact heat, convective heat, radiant heat, small
+    splashes of molten metal and large quantities. A bakery or ready-meal line often needs a cut-resistant
+    glove for prep and a separate EN 407 glove at the oven. Do not assume one glove covers both.
+  </p>
+
+  <h2>What to put in the specification</h2>
+  <ol>
+    <li>The task and the knife or machine involved.</li>
+    <li>The cut level in the scale your customer or tender uses.</li>
+    <li>Whether the glove touches food, and which market the declaration has to satisfy (EU or US).</li>
+    <li>Colour and detectability requirement from the HACCP plan.</li>
+    <li>Temperature: cold store, ambient, oven, or a mix.</li>
+    <li>Whether the glove is worn under chain-mail.</li>
+  </ol>
+
+  <h2>Where this goes wrong</h2>
+  <ul class="notes">
+    <li class="warn"><strong>Buying on cut level alone.</strong> Without a food-contact declaration the glove cannot legally touch product in the EU or US.</li>
+    <li class="warn"><strong>Using a cut liner as a cold glove.</strong> Cold performance is EN 511, and a thin HPPE liner is not warm.</li>
+    <li class="warn"><strong>Changing colour without telling the line.</strong> A green glove on a green product defeats the whole point of detectability.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Specifying gloves for a food plant?</h2>
+    <p>
+      Send the task, the temperature, the market and the hygiene requirement, and you get constructions
+      with the food-contact and cut test documents attached.
+      <a class="btn-link" href="/request-quote/">Request a quote</a>
+    </p>
+  </div>
+
+  <Faq items={faq} />
+</Base>

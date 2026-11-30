@@ -73,4 +73,54 @@ export const PAGES = [
     keyword: 'cut resistant glove supplier quote',
     ogType: 'website',
   },
+  {
+    path: '/gloves-for-automotive-assembly/',
+    nav: 'Automotive assembly',
+    noNav: true,
+    title: 'Cut-Resistant Gloves for Automotive Assembly',
+    description:
+      'Glove specs for automotive assembly: cut levels for trim, harness and stamping work, grip in oil, and the liners and coatings buyers usually specify.',
+    keyword: 'cut resistant gloves automotive assembly',
+    ogType: 'article',
+  },
+  {
+    path: '/gloves-for-glass-handling/',
+    nav: 'Glass handling',
+    noNav: true,
+    title: 'Cut-Resistant Gloves for Glass Handling',
+    description:
+      'Glove specs for flat glass, bottle and glazing work: the cut levels usually specified, why grip matters more than thickness, and the liners that hold up.',
+    keyword: 'cut resistant gloves glass handling',
+    ogType: 'article',
+  },
+  {
+    path: '/gloves-for-food-processing/',
+    nav: 'Food processing',
+    noNav: true,
+    title: 'Gloves for Food Processing and Cold Stores',
+    description:
+      'Glove specs for food processing and cold stores: cut levels for boning and slicing, food-contact rules, and why cold-room work needs a different liner.',
+    keyword: 'cut resistant gloves food processing',
+    ogType: 'article',
+  },
+  {
+    path: '/about/',
+    nav: 'About',
+    noNav: true,
+    title: 'About GloveSpec',
+    description:
+      'Who runs GloveSpec, how we source cut-resistant gloves, what we are not, and how a quote is put together from your application and target level.',
+    keyword: 'cut resistant glove supplier',
+    ogType: 'website',
+  },
+  {
+    path: '/privacy/',
+    nav: 'Privacy',
+    noNav: true,
+    title: 'Privacy Policy',
+    description:
+      'What GloveSpec collects when you send an enquiry, why we hold it, who it is shared with, and how to ask for a copy or deletion.',
+    keyword: 'glovespec privacy policy',
+    ogType: 'website',
+  },
 ];

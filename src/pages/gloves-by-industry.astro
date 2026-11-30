@@ -42,6 +42,13 @@ const jsonLd = [
 
 import QuickAnswer from '../components/QuickAnswer.astro';
 
+// 三个行业已经有独立深页；其余行业先留在这一页。
+const DEEP_DIVE = {
+  automotive: { href: '/gloves-for-automotive-assembly/', label: 'Full automotive assembly guide' },
+  'glass-handling': { href: '/gloves-for-glass-handling/', label: 'Full glass handling guide' },
+  food: { href: '/gloves-for-food-processing/', label: 'Full food processing and cold store guide' },
+};
+
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} jsonLd={jsonLd}>
   <Breadcrumbs items={[{ name: 'Gloves by industry', path: meta.path }]} />
@@ -112,6 +119,12 @@ import QuickAnswer from '../components/QuickAnswer.astro';
       )}
       <h3>Where this goes wrong</h3>
       <ul class="notes"><li class="warn">{a.watch}</li></ul>
+      {DEEP_DIVE[a.id] && (
+        <p class="small" style="margin-top:14px">
+          <a href={DEEP_DIVE[a.id].href}>{DEEP_DIVE[a.id].label}</a> — liner, gauge, coating and the
+          hazards this table leaves out.
+        </p>
+      )}
     </div>
   ))}
 
